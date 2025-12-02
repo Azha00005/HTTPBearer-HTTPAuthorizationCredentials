@@ -29,7 +29,7 @@ class Hash:
 
 
 #создаем токе ACCESS 
-def create_access_token(data: dict, expires_delta: float | None = None):
+async def create_access_token(data: dict, expires_delta: float | None = None):
     to_encode = data.copy()
     if expires_delta:
         expire = datetime.now(timezone.utc) + expires_delta

@@ -1,6 +1,6 @@
 from fastapi import Depends, FastAPI, HTTPException, status
 from sqlalchemy.orm import Session
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 
 from simple.auth import Hash, create_access_token, get_current_user
 from simple.db import User, get_db
@@ -35,7 +35,7 @@ async def login(body:UserMode, db: Session = Depends(get_db)):
     if not hash_hander.verify_password(body.password, user.password):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='Invalid password')
     
-    access_token = await create_access_token(data=["sub":user.email])
+    access_token = await create_access_token(data={"sub":user.email})
     return {'access_token': access_token, "token_type": "bearer"}
 
 
